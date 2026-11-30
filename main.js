@@ -38,7 +38,7 @@
     hint: 'Drag the range below',
     picked: 'Selected', willDl: 'download', keys: '· <kbd>I</kbd> <kbd>O</kbd> and <kbd>Space</kbd> work too',
     dlPart: 'Download this part',
-    sampleNote: 'Sample video: 17 seconds, 19.9 MB, AI-generated. The download size is worked out from this file.',
+    sampleNote: 'Sample video: 19 seconds, 26.9 MB, AI-generated. The download size is worked out from this file.',
     gainsA: 'Not the whole thing.', gainsB: 'Just what you need.',
     gain1: 'Instead of an entire hours-long stream, only the part you picked is downloaded.',
     gain2s: '3 hours',
@@ -65,7 +65,7 @@
     q3: 'Which videos can I open?', a3: 'Video and sound files on your computer, and links to videos on supported sites. Only use videos you own or have permission to use.',
     q4: 'Are my videos uploaded anywhere?', a4: 'No. Everything happens on your computer; your videos never reach us.',
     q5: 'I see a warning on first launch. Is it safe?', a5: "The app isn't signed with a paid certificate yet, so your system may warn you. On a Mac, right-click and choose Open; on Windows, More info › Run anyway.",
-    finalA: "Don't download it all.", finalB: 'Cut it first.',
+    finalA: 'Not all of it.', finalB: 'Just the part you pick.',
     legal: 'UnoClip is not affiliated with any video platform. Only use videos you own or have permission to use.',
     terms: 'Terms of Use', privacyPolicy: 'Privacy Policy', soonShort: '(coming soon)',
     credit: 'Some of the sample footage on this site is AI-generated and does not show real people.',
@@ -140,15 +140,15 @@
   });
 
   // ---------------------------------------------------------------- açılış: 17 sn'lik videodan kes
-  const SOURCE_MB = 19.9; // the original file the sample came from
+  const SOURCE_MB = 26.9; // the original file the sample came from
   const tl = $('tl'), sel = $('sel'), ph = $('ph'), video = $('heroVideo'), frame = $('frame916'), playBtn = $('playBtn');
-  let DUR = 17.04;
+  let DUR = 19.04;
   let a = 3 / DUR * 100, b = 15 / DUR * 100, p = a, drag = null;
   let userPaused = reduce;
   const fmt = (s) => { s = Math.max(0, s); const m = Math.floor(s / 60); return `${String(m).padStart(2, '0')}:${(s - m * 60).toFixed(1).padStart(4, '0')}`; };
   const nf = (d = 0) => new Intl.NumberFormat(lang === 'en' ? 'en-US' : 'tr-TR', { maximumFractionDigits: d, minimumFractionDigits: d });
   // Where the woman is (centre of the 9:16 frame, 0–1) as she walks, turns and gets into the car.
-  const HERO_PATH = [[0, .5], [9.4, .5], [11.6, .6], [15.6, .6], [16.4, .5], [17.1, .5]];
+  const HERO_PATH = [[0, .5], [9, .5], [10.5, .62], [11.5, .66], [12, .67], [13.5, .7], [14.2, .77], [15, .75], [15.6, .6], [16.5, .55], [17.5, .5], [19.1, .5]];
 
   function updateCut() {
     sel.style.left = a + '%';
