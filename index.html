@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>UnoClip — İndirmeden önce düzenle</title>
+  <meta name="description" content="Videonun tamamını değil, sana lazım olan kısmını indir. Aralığı seç, kırp, düzenle; UnoClip yalnızca o kısmı indirir. Mac ve Windows için ücretsiz.">
+  <meta name="theme-color" content="#060708">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wdth,wght@75..125,200..900&family=Gloock&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">İçeriğe geç</a>
+
+  <header class="nav">
+    <div class="nav-in">
+      <a class="logo" href="#top" aria-label="UnoClip"><b aria-hidden="true"></b>UnoClip</a>
+      <nav class="links" aria-label="Sayfa">
+        <a href="#ozellikler" data-i18n="navFeatures">Özellikler</a>
+        <a href="#gizlilik" data-i18n="navPrivacy">Gizlilik</a>
+        <a href="#sss" data-i18n="navFaq">SSS</a>
+      </nav>
+      <div class="nav-end">
+        <div class="lang" role="group" aria-label="Dil / Language">
+          <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="btn btn-sm" type="button" data-dl="auto" data-i18n="navDownload">İndir</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Açılış: kazanç başlığı + iki indirme + kendin kes -->
+    <section class="hero" id="top">
+      <div class="hero-in">
+        <span class="pill"><i aria-hidden="true"></i><span data-i18n="pill">Mac ve Windows · ücretsiz · hesap yok</span></span>
+        <h1 class="headline">
+          <s data-i18n="strike">3 saatlik video</s>
+          <span class="deco" data-i18n="deco">Sana lazım olan 12 saniye.</span>
+        </h1>
+        <p class="sub" data-i18n="sub">Videonun tamamını indirme. Aralığı seç, kırp, düzenle; UnoClip yalnızca o kısmı indirsin.</p>
+        <div class="ctas" id="heroCtas">
+          <button class="btn" type="button" data-dl="mac"><span data-i18n="dlMac">Mac için indir</span><small data-i18n="dlMacNote">Apple Silicon</small></button>
+          <button class="btn btn-ghost" type="button" data-dl="win"><span data-i18n="dlWin">Windows için indir</span><small data-i18n="dlWinNote">64 bit</small></button>
+        </div>
+        <ul class="ticker" aria-label="Kazanç">
+          <li><b>4,2 GB</b> <i aria-hidden="true">→</i> <span data-i18n="tick1">5 MB</span></li>
+          <li><b>16:9</b> <i aria-hidden="true">→</i> 9:16</li>
+          <li><b data-i18n="tick3a">Yükleme yok</b> <span data-i18n="tick3b">· videon bilgisayarından çıkmaz</span></li>
+        </ul>
+
+        <div class="app" id="app">
+          <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>UnoClip</span></div>
+          <div class="stage">
+            <video id="heroVideo" src="assets/hf_full.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+            <div class="frame916" id="frame916" aria-hidden="true"></div>
+            <span class="tc" id="tc"><b id="tcNow">00:03.0</b> <span class="tc-of">/ <span id="tcAll">00:17.0</span></span></span>
+            <span class="hint" data-i18n="hint">Aralığı aşağıdan sürükle</span>
+            <button class="play" id="playBtn" type="button" aria-label="Durdur" title="Oynat / durdur (boşluk)"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
+          </div>
+          <div class="tl" id="tl" role="group" aria-label="Aralık seçici">
+            <div class="sel" id="sel">
+              <span class="h l" id="hl" role="slider" tabindex="0" aria-label="Başlangıç" aria-valuemin="0" aria-valuemax="100"></span>
+              <span class="h r" id="hr" role="slider" tabindex="0" aria-label="Bitiş" aria-valuemin="0" aria-valuemax="100"></span>
+            </div>
+            <div class="ph" id="ph" aria-hidden="true"></div>
+          </div>
+          <div class="ticks" id="ticks" aria-hidden="true"></div>
+          <div class="app-row">
+            <p class="app-meta"><span data-i18n="picked">Seçilen</span> <b id="selTc">00:03.0 → 00:15.0</b> · <b id="dur">12 sn</b> · <span data-i18n="willDl">indirilecek</span> <b id="size">≈ 14 MB</b> <span class="keys" data-i18n-html="keys">· <kbd>I</kbd> <kbd>O</kbd> ve <kbd>Boşluk</kbd> da çalışır</span></p>
+            <button class="btn btn-cut" type="button" data-dl="auto" data-i18n="dlPart">Bu kısmı indir</button>
+          </div>
+          <p class="app-note" data-i18n="sampleNote">Örnek video: 17 saniye, 19,9 MB, yapay zekâ ile üretildi. İndirilecek boyut bu dosyaya göre hesaplanır.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Kazancın sayıları -->
+    <section class="gains" aria-labelledby="gainsTitle">
+      <div class="wrap">
+        <h2 class="section-title" id="gainsTitle"><span data-i18n="gainsA">Tamamını değil.</span> <em data-i18n="gainsB">Sadece işine yarayanı.</em></h2>
+        <div class="gain-grid">
+          <article class="gain">
+            <p class="num"><s>4,2 GB</s> <span class="count" data-from="4300" data-to="5" data-suffix=" MB">5 MB</span></p>
+            <p data-i18n="gain1">Saatlerce süren bir yayının tamamı yerine yalnızca seçtiğin kısım iner.</p>
+          </article>
+          <article class="gain">
+            <p class="num"><s data-i18n="gain2s">3 saat</s> <span class="count" data-from="10800" data-to="12" data-suffix-tr=" sn" data-suffix-en=" sec">12 sn</span></p>
+            <p data-i18n="gain2">İndirme bitmesini beklemeden, önizlemede aralığı seçip hemen kesersin.</p>
+          </article>
+          <article class="gain">
+            <p class="num"><s>16:9</s> <span>9:16</span></p>
+            <p data-i18n="gain3">Yatay videodan dikey kesit: çerçeve kişiyi kendisi takip eder.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 16:9 → 9:16 -->
+    <section class="morph" id="morph" aria-labelledby="morphTitle">
+      <div class="morph-sticky">
+        <div class="wrap morph-in">
+          <div class="morph-copy">
+            <h2 class="section-title" id="morphTitle"><span data-i18n="morphA">Yatay çek.</span> <em data-i18n="morphB">Dikey paylaş.</em></h2>
+            <p data-i18n="morphText">UnoClip yatay videoyu tek tıkla 9:16'ya çevirir. Önizlemede TikTok, Reels ve Shorts'un düğmelerinin nereye geleceğini görürsün; yüzler ve yazılar onların altında kalmaz.</p>
+            <p class="morph-ratio" aria-live="off"><b id="ratioLabel">16:9</b></p>
+          </div>
+          <div class="morph-box" id="morphBox">
+            <video class="morph-bg" src="assets/hf_walk.mp4" muted playsinline loop autoplay preload="auto" aria-hidden="true"></video>
+            <div class="morph-crop" id="morphCrop">
+              <video class="morph-fg" src="assets/hf_walk.mp4" muted playsinline loop autoplay preload="auto" aria-hidden="true"></video>
+              <div class="safe" id="safe" aria-hidden="true"></div>
+              <span class="safe-name" id="safeName" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Özellikler -->
+    <section class="features" id="ozellikler" aria-labelledby="featTitle">
+      <div class="wrap">
+        <p class="eyebrow" data-i18n="featEyebrow">Özellikler</p>
+        <h2 class="section-title" id="featTitle"><span data-i18n="featA">Kesmekle kalmaz.</span> <em data-i18n="featB">Hazır hâlde iner.</em></h2>
+        <div class="tabs" role="tablist" aria-label="Özellikler">
+          <button role="tab" id="t-track" aria-selected="true" aria-controls="featPanel" data-src="assets/tos_bridge.mp4" data-credit="tos" data-i18n="fTrack">Dikey kesit</button>
+          <button role="tab" id="t-captions" aria-selected="false" aria-controls="featPanel" data-src="assets/tos_captions.mp4" data-credit="tos" data-pro="1" data-i18n="fCaptions">Altyazı</button>
+          <button role="tab" id="t-montage" aria-selected="false" aria-controls="featPanel" data-src="assets/montage_cut.mp4" data-credit="both" data-pro="1" data-i18n="fMontage">Montaj</button>
+          <button role="tab" id="t-effects" aria-selected="false" aria-controls="featPanel" data-src="assets/hf_isolate.mp4" data-credit="ai" data-pro="1" data-i18n="fEffects">Efektler</button>
+        </div>
+        <div class="feat-panel" id="featPanel" role="tabpanel" aria-labelledby="t-track">
+          <div class="feat-media">
+            <div class="feat-stage" id="featStage">
+              <video id="featVideo" src="assets/tos_bridge.mp4" muted playsinline loop autoplay preload="auto" aria-hidden="true"></video>
+              <div class="cut-frame" id="cutFrame" aria-hidden="true"><span class="cut-hand" id="cutHand"></span></div>
+              <div class="cut-phone" id="cutPhone" aria-hidden="true"><video id="cutPhoneVideo" src="assets/tos_bridge.mp4" muted playsinline loop autoplay preload="auto"></video><span>9:16</span></div>
+            </div>
+            <p class="feat-credit" id="featCredit"></p>
+          </div>
+          <div class="feat-copy">
+            <h3 id="featName" data-i18n="fTrack">Dikey kesit</h3>
+            <p id="featText" data-i18n="fTrackText">Yatay videodan 9:16, 1:1 ya da 4:5 kesit. Sağdaki telefon, indireceğin hâli gösterir.</p>
+            <div class="modes" id="cutModes" role="group" aria-label="Takip">
+              <button type="button" data-mode="auto" data-pro="1" aria-pressed="true" data-i18n="modeAuto">Otomatik takip</button>
+              <button type="button" data-mode="hand" aria-pressed="false" data-i18n="modeHand">Elle takip</button>
+            </div>
+            <p class="mode-note" id="modeNote" data-i18n="modeAutoNote">Çerçeve kişiyi kendisi bulur ve yumuşakça izler.</p>
+            <span class="tag" id="featTag" hidden>Pro</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Gizlilik -->
+    <section class="privacy" id="gizlilik" aria-labelledby="privTitle">
+      <div class="wrap">
+        <p class="eyebrow" data-i18n="privEyebrow">Gizlilik</p>
+        <h2 class="section-title" id="privTitle"><span data-i18n="privA">Videon</span> <em data-i18n="privB">bilgisayarından çıkmaz.</em></h2>
+        <div class="priv-grid">
+          <article><h3 data-i18n="p1t">Hesap yok</h3><p data-i18n="p1">Kayıt, e-posta, giriş yok. İndir, aç, kullan.</p></article>
+          <article><h3 data-i18n="p2t">Yükleme yok</h3><p data-i18n="p2">Kesme, kırpma ve dışa aktarma kendi bilgisayarında yapılır. Hiçbir sunucuya video gitmez.</p></article>
+          <article><h3 data-i18n="p3t">Bulut sınırı yok</h3><p data-i18n="p3">Dakika kotası, dosya boyutu sınırı, sıra bekleme yok. Bilgisayarın ne kadar hızlıysa o kadar.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SSS -->
+    <section class="faq" id="sss" aria-labelledby="faqTitle">
+      <div class="wrap faq-in">
+        <h2 class="section-title" id="faqTitle"><span data-i18n="faqA">Sık sorulanlar</span></h2>
+        <div class="faq-list">
+          <details><summary data-i18n="q1">UnoClip ücretsiz mi?</summary><p data-i18n="a1">Evet. Kesme, kırpma, renk, ses ve indirme ücretsiz. Altyazı, montaj ve efektler gibi ek özellikler yakında Pro ile gelecek.</p></details>
+          <details><summary data-i18n="q2">Hangi bilgisayarlarda çalışır?</summary><p data-i18n="a2">Apple Silicon (M1 ve sonrası) Mac'lerde ve 64 bit Windows 10/11'de.</p></details>
+          <details><summary data-i18n="q3">Hangi videoları açabilirim?</summary><p data-i18n="a3">Bilgisayarındaki video ve ses dosyalarını ve desteklenen sitelerdeki videoların linklerini. Yalnızca hakkına sahip olduğun ya da kullanma iznin olan videoları kullan.</p></details>
+          <details><summary data-i18n="q4">Videolarım bir yere yükleniyor mu?</summary><p data-i18n="a4">Hayır. Bütün işlem senin bilgisayarında yapılır; videoların bize gelmez.</p></details>
+          <details><summary data-i18n="q5">İlk açılışta uyarı çıkıyor, güvenli mi?</summary><p data-i18n="a5">Uygulama henüz ücretli bir sertifikayla imzalanmadığı için sistem uyarı gösterebilir. Mac'te sağ tıklayıp Aç, Windows'ta Ek bilgi › Yine de çalıştır de.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Son çağrı -->
+    <section class="final" aria-labelledby="finalTitle">
+      <div class="wrap final-in">
+        <h2 class="headline small" id="finalTitle"><span data-i18n="finalA">Tamamını indirme.</span> <span class="deco" data-i18n="finalB">Kesip öyle indir.</span></h2>
+        <div class="ctas">
+          <button class="btn" type="button" data-dl="mac"><span data-i18n="dlMac">Mac için indir</span><small data-i18n="dlMacNote">Apple Silicon</small></button>
+          <button class="btn btn-ghost" type="button" data-dl="win"><span data-i18n="dlWin">Windows için indir</span><small data-i18n="dlWinNote">64 bit</small></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p class="logo"><b aria-hidden="true"></b>UnoClip</p>
+      <p class="legal" data-i18n="legal">UnoClip hiçbir video platformuyla bağlantılı değildir. Yalnızca hakkına sahip olduğun ya da kullanma iznin olan videoları kullan.</p>
+      <p class="legal"><span data-i18n="terms">Kullanım Koşulları</span> · <span data-i18n="privacyPolicy">Gizlilik Politikası</span> <span class="soon" data-i18n="soonShort">(yakında)</span></p>
+      <p class="legal" data-i18n="credit">Sitedeki örnek görüntülerin bir kısmı yapay zekâ ile üretilmiştir ve gerçek kişileri göstermez.</p>
+      <p class="legal" data-i18n="creditTos">Tears of Steel © Blender Foundation · mango.blender.org · CC BY 3.0</p>
+    </div>
+  </footer>
+
+  <div class="dockbar" id="dockbar" aria-hidden="true">
+    <span class="logo"><b aria-hidden="true"></b>UnoClip</span>
+    <span class="dock-text" data-i18n="dock">Videonun yalnızca lazım olan kısmı.</span>
+    <button class="btn btn-sm" type="button" data-dl="auto" tabindex="-1" data-i18n="dockBtn">Ücretsiz indir</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
