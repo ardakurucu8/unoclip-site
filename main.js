@@ -44,8 +44,8 @@
     gain2s: '3 hours',
     gain2: 'No waiting for a full download: pick the range in the preview and cut right away.',
     gain3: 'Vertical cuts from wide video: the frame follows the person by itself.',
-    morphA: 'Shoot wide.', morphB: 'Post vertical.',
-    morphText: 'UnoClip turns a horizontal video into 9:16 in one click. The preview shows where TikTok, Reels and Shorts put their buttons, so faces and text stay clear.',
+    morphA: 'Shoot wide.', morphB: 'Share in any ratio.',
+    morphText: 'UnoClip turns a horizontal video into 1:1, 4:5 or 9:16 in one click. In vertical, you see where TikTok, Reels and Shorts put their buttons, so faces and text stay clear.',
     featEyebrow: 'Features', featA: 'More than a cut.', featB: 'It downloads ready to post.',
     fTrack: 'Vertical cut', fCaptions: 'Captions', fMontage: 'Montage', fEffects: 'Effects',
     fTrackText: 'Cut 9:16, 1:1 or 4:5 from a wide video. The phone on the right shows what you download.',
@@ -302,7 +302,7 @@
   }
 
   // ---------------------------------------------------------------- 16:9 → 9:16, sonra platform katmanları
-  const morph = $('morph'), box = $('morphBox'), label = $('ratioLabel');
+  const morph = $('morph'), box = $('morphBox'), crop = $('morphCrop'), label = $('ratioLabel');
   const bg = box.querySelector('.morph-bg'), fg = box.querySelector('.morph-fg');
   const safe = $('safe'), safeName = $('safeName');
   const wide = matchMedia('(min-width: 861px)');
@@ -330,18 +330,38 @@
       safe.classList.remove('on'); safeName.classList.remove('on');
     } else if (!on) { safe.classList.remove('on'); safeName.classList.remove('on'); }
   }
+  // The crop ratios the app offers, widest first; the frame stops at each one for a moment.
+  // w = frame width as a share of the 16:9 box.
+  const STOPS = [['16:9', 16 / 9], ['1:1', 1], ['4:5', 4 / 5], ['9:16', 9 / 16]].map(([name, r]) => ({ name, w: r / (16 / 9) }));
+  // Scroll plan (0–1): hold 16:9, then for each next ratio a move and a hold; the last hold runs to the end.
+  const LEAD = 0.06, MOVE = 0.15, HOLD = 0.1;
+  function morphAt(k) {
+    if (k < LEAD) return { w: STOPS[0].w, stop: 0 };
+    let t = LEAD;
+    for (let i = 1; i < STOPS.length; i++) {
+      if (k < t + MOVE) {
+        const p = (k - t) / MOVE, e = p * p * (3 - 2 * p);
+        return { w: STOPS[i - 1].w + (STOPS[i].w - STOPS[i - 1].w) * e, stop: -1, near: p < 0.5 ? i - 1 : i };
+      }
+      t += MOVE;
+      if (i === STOPS.length - 1 || k < t + HOLD) return { w: STOPS[i].w, stop: i };
+      t += HOLD;
+    }
+    return { w: STOPS[STOPS.length - 1].w, stop: STOPS.length - 1 };
+  }
   function morphStep() {
     box.style.setProperty('--boxw', box.clientWidth + 'px');
-    let e = 1;
+    let m = { w: STOPS[STOPS.length - 1].w, stop: STOPS.length - 1 };
     if (wide.matches && !reduce) {
       const r = morph.getBoundingClientRect();
       const total = morph.offsetHeight - innerHeight;
-      const k = clamp(-r.top / Math.max(1, total), 0, 1);
-      e = k < 0.12 ? 0 : k > 0.62 ? 1 : (k - 0.12) / 0.5; // 16:9 first, then narrow, then hold 9:16
+      m = morphAt(clamp(-r.top / Math.max(1, total), 0, 1));
     }
-    box.style.setProperty('--w', ((1 - e) * 100 + e * CROP * 100) + '%');
-    label.textContent = e < 0.5 ? '16:9' : '9:16';
-    platformsOn(e >= 0.999);
+    box.style.setProperty('--w', (m.w * 100) + '%');
+    crop.classList.toggle('hit', m.stop >= 0); // lime while the frame sits on one of the app's ratios
+    label.textContent = STOPS[m.stop >= 0 ? m.stop : m.near].name;
+    label.classList.toggle('hit', m.stop >= 0);
+    platformsOn(m.stop === STOPS.length - 1);
   }
   addEventListener('scroll', morphStep, { passive: true });
   addEventListener('resize', morphStep);
