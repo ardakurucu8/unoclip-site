@@ -51,7 +51,7 @@
     fTrackText: 'Cut 9:16, 1:1 or 4:5 from a wide video. The phone on the right shows what you download.',
     fCaptionsText: 'Word-by-word captions in six styles, each speaker in their own colour. Coming soon with Pro.',
     fMontageText: 'Join ranges from different videos into one: here, a helicopter crash cut to a scream from another film. Coming soon with Pro.',
-    fEffectsText: 'Colour isolate keeps the selected area in colour while the rest turns black and white. The drawn arrow and label point at the chosen object and follow it. These and many more features are coming soon with Pro.',
+    fEffectsText: 'Colour isolate keeps the selected area in colour while the rest turns black and white. The drawn arrow and label point at the chosen object and follow it. Freeze and mark holds the picture for 1 second while the car is in the air. These and many more features are coming soon with Pro.',
     modeAuto: 'Auto-follow', modeHand: 'Follow by hand',
     modeAutoNote: 'The frame finds the person and follows them smoothly.',
     modeHandNote: 'Drag the frame left and right; UnoClip records the move and smooths it.',
@@ -357,7 +357,7 @@
     fTrack: 'Yatay videodan 9:16, 1:1 ya da 4:5 kesit. Sağdaki telefon, indireceğin hâli gösterir.',
     fCaptions: 'Kelime kelime altyazı, altı stil, her konuşan kendi renginde. Pro ile yakında.',
     fMontage: 'Farklı videolardaki aralıkları tek videoda birleştir: burada bir helikopter kazası, başka bir filmdeki çığlığa kesiliyor. Pro ile yakında.',
-    fEffects: 'Renk ayırma seçili alanı renkli bırakır, geri kalan kısım siyah beyaz olur. Çizim ok ve etiket belirlenen nesneyi gösterir ve takip eder. Bunlar ve daha birçok özellik Pro ile yakında.',
+    fEffects: 'Renk ayırma seçili alanı renkli bırakır, geri kalan kısım siyah beyaz olur. Çizim ok ve etiket belirlenen nesneyi gösterir ve takip eder. Dondur ve işaretle, araba havadayken görüntüyü 1 saniye durdurur. Bunlar ve daha birçok özellik Pro ile yakında.',
   };
   const CREDIT = { tos: 'cTos', ai: 'cAi', both: 'cBoth' };
   // The man on the bridge: centre of the 9:16 frame (0–1) over the 8-second clip.
