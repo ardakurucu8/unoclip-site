@@ -129,9 +129,9 @@ section { scroll-margin-top: 70px }
 .gains { padding-block: 120px 80px; border-top: 1px solid rgba(255,255,255,.05) }
 .gain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-top: 40px }
 .gain { border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; background: linear-gradient(180deg, var(--surface), #0a0b0d); display: grid; gap: 14px; align-content: start }
-.gain .num { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font: 900 clamp(34px, 4.4vw, 56px)/1 var(--main); font-stretch: 118%; letter-spacing: -0.03em; font-variant-numeric: tabular-nums }
+.gain .num { margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; font: 900 clamp(34px, 4.4vw, 56px)/1 var(--main); font-stretch: 118%; letter-spacing: -0.03em; font-variant-numeric: tabular-nums }
 .gain .num s { font-size: .5em; color: #5d616b; text-decoration-color: var(--blue); text-decoration-thickness: 3px }
-.gain .num span { color: var(--lime) }
+.gain .num span { color: var(--lime); white-space: nowrap }
 .gain p:last-child { margin: 0; color: var(--sub) }
 
 .morph { height: 230vh; position: relative }
